@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow - 학생을 위한 스마트 플래너</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Deep Neon Aurora Blur Background -->
+    <div class="aurora-bg">
+        <div class="aurora-blob aurora-blob-1"></div>
+        <div class="aurora-blob aurora-blob-2"></div>
+        <div class="aurora-blob aurora-blob-3"></div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ==================== 1. AUTH SECTION ==================== -->
+    <section id="auth-section" class="auth-section">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="logo">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>StudyFlow</span>
+                </div>
+                <p class="subtitle">학생과 시험준비생을 위한 완벽한 학업 플래너</p>
+            </div>
+
+            <!-- Login Card -->
+            <div id="login-card" class="auth-card">
+                <h2>로그인</h2>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="login-email"><i class="fa-regular fa-envelope"></i> 이메일</label>
+                        <input type="email" id="login-email" placeholder="student@example.com" required autocomplete="email">
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password"><i class="fa-solid fa-lock"></i> 비밀번호</label>
+                        <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+                    </div>
+                    <div class="auth-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="auto-login">
+                            <span class="checkmark"></span>
+                            자동 로그인 설정
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">로그인</button>
+                </form>
+                <div class="auth-switch">
+                    아직 계정이 없으신가요? <a href="#" id="go-to-signup">회원가입</a>
+                </div>
+            </div>
+
+            <!-- Signup Card -->
+            <div id="signup-card" class="auth-card hidden">
+                <h2>회원가입</h2>
+                <form id="signup-form">
+                    <div class="input-group">
+                        <label for="signup-email"><i class="fa-regular fa-envelope"></i> 이메일</label>
+                        <input type="email" id="signup-email" placeholder="student@example.com" required autocomplete="email">
+                    </div>
+                    <div class="input-group">
+                        <label for="signup-password"><i class="fa-solid fa-lock"></i> 비밀번호</label>
+                        <input type="password" id="signup-password" placeholder="8자 이상 입력" minlength="8" required autocomplete="new-password">
+                    </div>
+                    <div class="input-group">
+                        <label for="signup-password-confirm"><i class="fa-solid fa-shield-halved"></i> 비밀번호 확인</label>
+                        <input type="password" id="signup-password-confirm" placeholder="비밀번호 다시 입력" minlength="8" required autocomplete="new-password">
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block">회원가입 완료</button>
+                </form>
+                <div class="auth-switch">
+                    이미 계정이 있으신가요? <a href="#" id="go-to-login">로그인</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. MAIN APP SECTION ==================== -->
+    <section id="main-section" class="main-section hidden">
+        <!-- Slim Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>StudyFlow</span>
+            </div>
+            <div class="user-profile">
+                <button id="logout-btn" class="btn-logout" title="로그아웃"><i class="fa-solid fa-right-from-bracket"></i> 로그아웃</button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <div class="app-container">
+            <!-- Sidebar: Profile, Stats & Create -->
+            <aside class="sidebar">
+                <!-- 2.1 Student Profile Stats Card -->
+                <div class="card student-profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h4 id="student-email-display">student@example.com</h4>
+                            <span class="status-text"><span class="pulse-dot"></span>학습 분석 활성화됨</span>
+                        </div>
+                    </div>
+                    
+                    <div class="overall-progress-container">
+                        <div class="progress-info">
+                            <span>오늘의 학업 달성도</span>
+                            <span id="overall-progress-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-fill" id="overall-progress-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2.2 Subject Progress Breakdown -->
+                <div class="card subject-progress-card">
+                    <h3><i class="fa-solid fa-chart-pie"></i> 과목별 완료 현황</h3>
+                    <div class="subject-stats-list" id="subject-stats-list">
+                        <!-- Dynamic content loaded via JS -->
+                    </div>
+                </div>
+
+                <!-- 2.3 To-Do Creation Card -->
+                <div class="card create-todo-card">
+                    <h3><i class="fa-regular fa-square-plus"></i> 새 할 일 등록</h3>
+                    <form id="todo-form">
+                        <div class="input-group">
+                            <label for="todo-title">해야 할 일</label>
+                            <input type="text" id="todo-title" placeholder="예: SW 프로그래밍 과제 제출" required autocomplete="off">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="todo-date">마감일 선택</label>
+                                <input type="date" id="todo-date" required onclick="this.showPicker()">
+                            </div>
+                            <div class="input-group">
+                                <label for="todo-time">시간 선택</label>
+                                <input type="time" id="todo-time" required onclick="this.showPicker()">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>중요도</label>
+                            <div class="star-rating-input" id="star-rating-input">
+                                <i class="fa-regular fa-star" data-value="1"></i>
+                                <i class="fa-regular fa-star" data-value="2"></i>
+                                <i class="fa-regular fa-star" data-value="3"></i>
+                                <i class="fa-regular fa-star" data-value="4"></i>
+                                <i class="fa-regular fa-star" data-value="5"></i>
+                            </div>
+                            <input type="hidden" id="todo-priority" value="0" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="todo-category">카테고리 (과목)</label>
+                            <select id="todo-category" required>
+                                <option value="" disabled selected>과목을 선택하세요</option>
+                                <!-- Dynamic categories load -->
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-plus"></i> 학습 계획 추가</button>
+                    </form>
+                </div>
+
+                <!-- 2.4 Alert Settings Card -->
+                <div class="card alert-settings-card">
+                    <div class="card-header-flex">
+                        <h3><i class="fa-regular fa-bell"></i> 마감 알림 설정</h3>
+                        <label class="switch">
+                            <input type="checkbox" id="alert-master-toggle" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="alert-options" id="alert-options-box">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="alert-day-before" checked>
+                            <span class="checkmark"></span>
+                            하루 전 알림 (24시간 전)
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="alert-hour-before" checked>
+                            <span class="checkmark"></span>
+                            한 시간 전 알림 (1시간 전)
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 2.5 Subject Registration Card -->
+                <div class="card create-subject-card">
+                    <h3><i class="fa-solid fa-folder-plus"></i> 새 과목 개설</h3>
+                    <form id="subject-form">
+                        <div class="input-group">
+                            <label for="new-subject-title">과목(카테고리) 이름</label>
+                            <input type="text" id="new-subject-title" placeholder="예: 알고리즘설계 또는 중간고사학습" required autocomplete="off">
+                        </div>
+                        <button type="submit" class="btn btn-secondary btn-block"><i class="fa-solid fa-square-plus"></i> 과목 개설하기</button>
+                    </form>
+                </div>
+            </aside>
+
+            <!-- Dashboard Content: Filters & To-Do List -->
+            <main class="main-content">
+                <!-- Multi-Filtering Section -->
+                <div class="card filter-card">
+                    <!-- Period Filter Tabs -->
+                    <div class="filter-group">
+                        <span class="filter-label"><i class="fa-regular fa-calendar-days"></i> 기간별</span>
+                        <div class="filter-tabs" id="filter-period">
+                            <button class="filter-btn active" data-period="all">전체</button>
+                            <button class="filter-btn" data-period="today">오늘</button>
+                            <button class="filter-btn" data-period="week">이번 주</button>
+                            <button class="filter-btn" data-period="month">이번 달</button>
+                        </div>
+                    </div>
+
+                    <!-- Category Filter Tabs -->
+                    <div class="filter-group">
+                        <span class="filter-label"><i class="fa-solid fa-tags"></i> 과목별</span>
+                        <div class="filter-tabs" id="filter-category">
+                            <button class="filter-btn active" data-category="all">전체</button>
+                            <!-- Dynamic load categories -->
+                        </div>
+                    </div>
+
+                    <!-- Completion Status Filter Tabs -->
+                    <div class="filter-group-last">
+                        <div class="filter-group">
+                            <span class="filter-label"><i class="fa-regular fa-circle-check"></i> 상태별</span>
+                            <div class="filter-tabs" id="filter-status">
+                                <button class="filter-btn active" data-status="all">전체</button>
+                                <button class="filter-btn" data-status="pending">미완료</button>
+                                <button class="filter-btn" data-status="completed">완료됨</button>
+                            </div>
+                        </div>
+                        <!-- Sorter Dropdown -->
+                        <div class="sort-selector">
+                            <label for="todo-sort"><i class="fa-solid fa-arrow-down-wide-short"></i> 정렬</label>
+                            <select id="todo-sort">
+                                <option value="dueSoon">마감일 임박순</option>
+                                <option value="priorityHigh">중요도 높은순</option>
+                                <option value="newest">등록 최신순</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- To-Do List Area -->
+                <div class="todo-list-header">
+                    <h2>학습 계획 목록 (<span id="todo-count">0</span>개)</h2>
+                </div>
+                <div id="todo-list" class="todo-list">
+                    <!-- Dynamic To-Do Items will be rendered here -->
+                    <div class="empty-state">
+                        <i class="fa-regular fa-clipboard"></i>
+                        <p>등록된 할 일이 없거나 필터 조건에 맞는 항목이 없습니다.</p>
+                        <span>멋진 계획을 세워 학업을 이끌어 보세요!</span>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- ==================== 3. MODALS ==================== -->
+    
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-regular fa-pen-to-square"></i> 할 일 수정</h3>
+                <button class="close-modal-btn" id="close-edit-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="edit-todo-form">
+                <input type="hidden" id="edit-todo-id">
+                
+                <div class="input-group">
+                    <label for="edit-todo-title">해야 할 일</label>
+                    <input type="text" id="edit-todo-title" required autocomplete="off">
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="edit-todo-date">마감일 선택</label>
+                        <input type="date" id="edit-todo-date" required onclick="this.showPicker()">
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-todo-time">시간 선택</label>
+                        <input type="time" id="edit-todo-time" required onclick="this.showPicker()">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>중요도</label>
+                    <div class="star-rating-input" id="edit-star-rating-input">
+                        <i class="fa-regular fa-star" data-value="1"></i>
+                        <i class="fa-regular fa-star" data-value="2"></i>
+                        <i class="fa-regular fa-star" data-value="3"></i>
+                        <i class="fa-regular fa-star" data-value="4"></i>
+                        <i class="fa-regular fa-star" data-value="5"></i>
+                    </div>
+                    <input type="hidden" id="edit-todo-priority" value="0" required>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-edit-btn">취소</button>
+                    <button type="submit" class="btn btn-primary">수정 완료</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal-overlay hidden">
+        <div class="modal-card modal-confirm">
+            <div class="confirm-icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3>정말 삭제하시겠습니까?</h3>
+            <p>삭제된 학습 계획은 복구할 수 없습니다.</p>
+            <input type="hidden" id="delete-todo-id">
+            <div class="modal-footer confirm-footer">
+                <button type="button" class="btn btn-secondary btn-block" id="cancel-delete-btn">취소</button>
+                <button type="button" class="btn btn-danger btn-block" id="confirm-delete-btn">삭제 처리</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="app.js"></script>
+</body>
+</html>
